@@ -3,13 +3,8 @@
     r4dl3 | Persistence Hunter (hardened, read-only Windows persistence audit).
 
 .DESCRIPTION
-    Single-file, read-only blue-team audit tool. It collects persistence locations, resolves
-    the file that really runs behind each command line, checks Authenticode signature and
-    location, scores the finding (High / Medium / Low) and writes HTML / JSON / CSV reports
-    plus a log file. All findings (including Low) are listed and the HTML report is opened
-    automatically.
 
-    Results are written to a NEW folder on the Desktop (or <OutputDirectory>\<name>):
+      Results are written to a NEW folder on the Desktop (or <OutputDirectory>\<name>):
       * report (HTML / JSON / CSV) and log
       * SHA256 of every file behind a Medium/High finding (console, report, *_hashes.csv)
       * *_UPLOAD_TO_VIRUSTOTAL.zip : COPIES of the suspicious files (never the originals),
@@ -30,22 +25,7 @@
                file missing +3 | LOLBin launcher +2 | suspicious arguments +4 |
                collector base score (WMI consumer +5, IFEO debugger +5, ...) |
                valid Microsoft signature -2
-    Levels   : High >= 6, Medium 3-5, Low < 3
-
-    SAFETY / HARDENING
-      * READ-ONLY: never deletes or modifies any persistence or system setting. The only
-        writes are the report/log/zip files, created with FileMode.CreateNew (existing files
-        and planted symlinks are never overwritten).
-      * Scanned data is treated as hostile: control characters are stripped (log / terminal
-        injection), lengths are capped, HTML is encoded and carries a restrictive CSP, CSV
-        cells are protected against formula injection, nothing scanned is ever executed.
-      * No external dependencies: standard Windows modules only.
-
-    EXECUTION POLICY / SIGNING
-      '#Requires -RunAsAdministrator' is deliberately NOT used so that the script can still run
-      (with reduced coverage, reported explicitly) without elevation. The script is unsigned:
-      run it with   powershell -ExecutionPolicy Bypass -File .\r4dl3_PersistenceHunter.ps1
-      (process scope only) or sign it with Set-AuthenticodeSignature for AllSigned systems.
+    Levels   : High >= 6, Medium 3-5, Low < 3 
 
     ASSUMPTIONS (no values supplied): Windows 10/11 and Server 2016+, output Html by default
     (Json / Csv selectable), Administrator recommended but not required.
