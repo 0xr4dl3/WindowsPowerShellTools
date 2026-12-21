@@ -1,34 +1,16 @@
 <#
 .SYNOPSIS
-    r4dl3 | Persistence Hunter (hardened, read-only Windows persistence audit).
+    r4dl3 | Persistence Hunter - Windows Persistence Auditing Tool.
 
 .DESCRIPTION
+    PowerShell-based tool for identifying and analyzing Windows persistence
+    mechanisms, suspicious execution paths, LOLBins and unsigned binaries.
 
-      Results are written to a NEW folder on the Desktop (or <OutputDirectory>\<name>):
-      * report (HTML / JSON / CSV) and log
-      * SHA256 of every file behind a Medium/High finding (console, report, *_hashes.csv)
-      * *_UPLOAD_TO_VIRUSTOTAL.zip : COPIES of the suspicious files (never the originals),
-        ready to be uploaded to virustotal.com in one step. Nothing is uploaded automatically.
+    Includes Authenticode verification, SHA256 hashing, risk scoring and
+    HTML/JSON/CSV reporting. Suspicious files can be collected into a ZIP
+    archive for manual VirusTotal analysis.
 
-    Every collector protects each single entry with its own try/catch: one bad entry is
-    skipped and reported, the rest of the list is still scanned.
-
-    Coverage : Run / RunOnce / RunServices(Once) / Policies\Explorer\Run (HKLM + HKCU + loaded
-               HKU hives + Wow6432Node), Winlogon (Userinit, Shell, Taskman, AppSetup, VmApplet),
-               IFEO Debugger + SilentProcessExit, AppInit_DLLs, legacy Load/Run, COM hijacking
-               (per-user CLSID), Scheduled Tasks (incl. COM-handler actions), Services
-               (svchost ServiceDll, svchost masquerading, unquoted paths, non-standard folders),
-               Startup folders (all profiles), WMI event subscriptions, BITS jobs, accessibility
-               binaries (sethc/utilman/osk/...), PowerShell profiles (5.1 + 7, all profiles).
-
-    Scoring  : unsigned +3 | signature hash mismatch +5 | suspicious location +3 |
-               file missing +3 | LOLBin launcher +2 | suspicious arguments +4 |
-               collector base score (WMI consumer +5, IFEO debugger +5, ...) |
-               valid Microsoft signature -2
-    Levels   : High >= 6, Medium 3-5, Low < 3 
-
-    ASSUMPTIONS (no values supplied): Windows 10/11 and Server 2016+, output Html by default
-    (Json / Csv selectable), Administrator recommended but not required.
+    Read-only auditing. No automatic uploads or system modifications.
 #>
 #Requires -Version 5.1
 [CmdletBinding()]
